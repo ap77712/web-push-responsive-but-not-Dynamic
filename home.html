@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ayush — Not Quite Ayush</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="landing">
+
+    <header class="intro">
+      <h1>Hello.<br>I am Ayush,<br>Welcome to my Website.</h1>
+      <p class="tagline">Questions without end. Answers that dissolve. Still I keep reading, thinking, wondering.</p>
+    </header>
+
+    <div class="carousel-wrapper">
+      <div class="carousel" id="carousel">
+
+        <a href="philosophy.html" class="slide philosophy">
+          <div class="slide-content">
+            <h2>Philosophy</h2>
+            <p>Existence · Meaning · Attention · Silence</p>
+          </div>
+        </a>
+
+        <a href="literature.html" class="slide literature">
+          <div class="slide-content">
+            <h2>Literature</h2>
+            <p>Stories · Language · Solitude · Reflection</p>
+          </div>
+        </a>
+
+        <a href="physics.html" class="slide physics">
+          <div class="slide-content">
+            <h2>Physics</h2>
+            <p>Reality · Time · Waves · Nothingness</p>
+          </div>
+        </a>
+
+        <a href="thoughts.html" class="slide thoughts">
+          <div class="slide-content">
+            <h2>Thoughts</h2>
+            <p>Imagination · Timeless · Continuity · Enjoy</p>
+          </div>
+        </a>
+
+        <!-- Duplicates for seamless infinite loop -->
+        <a href="philosophy.html" class="slide philosophy">
+          <div class="slide-content">
+            <h2>Philosophy</h2>
+            <p>Existence · Meaning · Attention · Silence</p>
+          </div>
+        </a>
+
+        <a href="literature.html" class="slide literature">
+          <div class="slide-content">
+            <h2>Literature</h2>
+            <p>Stories · Language · Solitude · Reflection</p>
+          </div>
+        </a>
+
+        <a href="physics.html" class="slide physics">
+          <div class="slide-content">
+            <h2>Physics</h2>
+            <p>Reality · Time · Waves · Nothingness</p>
+          </div>
+        </a>
+
+        <a href="thoughts.html" class="slide thoughts">
+          <div class="slide-content">
+            <h2>Thoughts</h2>
+            <p>Imagination · Timeless · Continuity · Enjoy</p>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="carousel-nav">
+        <button class="nav-btn prev" onclick="prevSlide()">←</button>
+        <button class="nav-btn next" onclick="nextSlide()">→</button>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-top">
+          <a href="#" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to top</a>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-column">
+            <h4>Get to Know Me</h4>
+            <ul>
+              <li><a href="#about">About Ayush</a></li>
+              <li><a href="#philosophy">Philosophy & Thinking</a></li>
+              <li><a href="#reading">What I'm Reading</a></li>
+              <li><a href="#writing">Fragments & Notes</a></li>
+              <li><a href="#thoughts">Randomised</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="mailto:a.pandey.3527@gmail.com?subject=Hello%20from%20your%20website">Email Me</a></li>
+              <li><a href="https://x.com/AyushPande9955" target="_blank">Twitter / X</a></li>
+              <li><a href="https://instagram.com/ayush.pandey.7" target="_blank">Instagram</a></li>
+              <li><a href="https://github.com/ap77712" target="_blank">GitHub</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4>Explore More</h4>
+            <ul>
+              <li><a href="philosophy.html">Philosophy</a></li>
+              <li><a href="literature.html">Literature</a></li>
+              <li><a href="physics.html">Physics & Reality</a></li>
+              <li><a href="#thoughts">Recent Thoughts</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4>Support & Contact</h4>
+            <ul>
+              <li><a href="mailto:a.pandey.3527@gmail.com?subject=Question%20or%20Feedback&body=Hi%20Ayush%2C%0A%0AI%20visited%20your%20site%20and%20wanted%20to%20say...">Say Hello / Feedback</a></li>
+              <li><a href="#privacy">Privacy Notes</a></li>
+              <li><a href="#accessibility">Accessibility</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="logo-area">
+            <span class="footer-logo">Ayush</span>
+            <span class="footer-subtitle">Not Quite Ayush</span>
+          </div>
+
+          <div class="language-selector">
+            <span>English</span>
+            <span class="location">India</span>
+          </div>
+        </div>
+
+        <div class="copyright">
+          © 2025–2026 Ayush. All thoughts are my own. No rights reserved — feel free to think along.
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const carousel = document.getElementById('carousel');
+    const slides = document.querySelectorAll('.slide');
+    let currentIndex = 1;           // start centered on second slide (you can change to 0 if you prefer)
+    let autoTimer;
+
+    function updateCarousel(smooth = true) {
+      if (!slides.length) return;
+
+      const currentSlide = slides[currentIndex];
+      const slideWidth = currentSlide.offsetWidth;
+      const margin = parseFloat(getComputedStyle(currentSlide).marginLeft) * 2 || 0;
+
+      const offset = (window.innerWidth / 2) - (slideWidth / 2) - (currentIndex * (slideWidth + margin));
+
+      carousel.style.transition = smooth ? 'transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1)' : 'none';
+      carousel.style.transform = `translateX(${offset}px)`;
+
+      // Highlight the center slide (now works with 4 categories)
+      slides.forEach((slide, i) => {
+        const isCenter = i % 4 === currentIndex % 4;
+        slide.classList.toggle('center', isCenter);
+      });
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % 4;
+      updateCarousel();
+      resetAutoTimer();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + 4) % 4;
+      updateCarousel();
+      resetAutoTimer();
+    }
+
+    function resetAutoTimer() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(nextSlide, 2800);
+    }
+
+    window.addEventListener('resize', () => updateCarousel(false));
+    updateCarousel(false);
+    setTimeout(() => updateCarousel(true), 100);
+    resetAutoTimer();
+
+    document.querySelector('.carousel-wrapper').addEventListener('mouseenter', () => clearInterval(autoTimer));
+    document.querySelector('.carousel-wrapper').addEventListener('mouseleave', resetAutoTimer);
+  </script>
+</body>
+</html>

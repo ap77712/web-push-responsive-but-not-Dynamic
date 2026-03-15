@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Literature — Ayush</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back">← Home</a>
+    <h1>Literature</h1>
+    <p class="lead">Stories · Language · Solitude · Reflection</p>
+
+    <div style="margin-top:6rem; border-top:1px solid #222; padding-top:4rem;">
+      <h2 style="font-size:2.6rem; margin-bottom:2rem;">Thoughts</h2>
+
+      <div id="loginArea" style="display:none; background:#111; padding:1.5rem; border-radius:10px; margin-bottom:2rem;">
+        <input type="email" id="loginEmail" placeholder="your@email.com" style="padding:10px; background:#000; border:1px solid #444; color:white; width:40%; margin-right:10px;">
+        <input type="password" id="loginPass" placeholder="password" style="padding:10px; background:#000; border:1px solid #444; color:white; width:30%;">
+        <button onclick="login()" style="padding:10px 20px; background:#222; color:#ddd; border:none; border-radius:6px; cursor:pointer;">Login</button>
+      </div>
+
+      <div id="ownerControls" style="display:none; margin-bottom:2.5rem;">
+        <button onclick="logout()" style="padding:10px 20px; background:#222; color:#ccc; border:none; border-radius:6px; cursor:pointer; margin-right:12px;">Logout</button>
+        <button onclick="showNewPostForm()" style="padding:10px 20px; background:#333; color:#eee; border:none; border-radius:6px; cursor:pointer;">+ New Thought</button>
+      </div>
+
+      <div id="postForm" style="display:none; background:#111; padding:2rem; border-radius:10px; margin-bottom:3rem;">
+        <h3 id="formHeading">New Thought</h3>
+        <input type="text" id="postTitle" placeholder="Title or short phrase" style="width:100%; padding:12px; margin:12px 0; background:#000; border:1px solid #444; color:white; font-size:1.1rem;">
+        <textarea id="postContent" rows="5" placeholder="Your thought here..." style="width:100%; padding:12px; background:#000; border:1px solid #444; color:white; font-size:1.1rem; resize:vertical;"></textarea>
+        <div style="margin-top:1.2rem;">
+          <button onclick="savePost()" style="padding:10px 24px; background:#444; color:white; border:none; border-radius:6px; cursor:pointer; margin-right:12px;">Save</button>
+          <button onclick="hidePostForm()" style="padding:10px 24px; background:#222; color:#ccc; border:none; border-radius:6px; cursor:pointer;">Cancel</button>
+        </div>
+      </div>
+
+      <div id="postsContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      // PASTE YOUR FIREBASE CONFIG HERE
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+
+    const COLLECTION_NAME = "literature_posts";
+    let editingId = null;
+    let currentUser = null;
+
+    auth.onAuthStateChanged(user => {
+      currentUser = user;
+      document.getElementById("loginArea").style.display = user ? "none" : "block";
+      document.getElementById("ownerControls").style.display = (user && user.email === "ayush@example.com") ? "block" : "none";
+    });
+
+    function login() {
+      const email = document.getElementById("loginEmail").value;
+      const pass = document.getElementById("loginPass").value;
+      auth.signInWithEmailAndPassword(email, pass).catch(err => alert(err.message));
+    }
+
+    function logout() {
+      auth.signOut();
+    }
+
+    function showNewPostForm(id = null, title = "", content = "") {
+      editingId = id;
+      document.getElementById("formHeading").textContent = id ? "Edit Thought" : "New Thought";
+      document.getElementById("postTitle").value = title;
+      document.getElementById("postContent").value = content;
+      document.getElementById("postForm").style.display = "block";
+      document.getElementById("postTitle").focus();
+    }
+
+    function hidePostForm() {
+      document.getElementById("postForm").style.display = "none";
+      editingId = null;
+    }
+
+    function savePost() {
+      const title = document.getElementById("postTitle").value.trim();
+      const content = document.getElementById("postContent").value.trim();
+      if (!title || !content) return alert("Both fields are required");
+
+      const data = { title, content, timestamp: firebase.firestore.FieldValue.serverTimestamp() };
+
+      if (editingId) {
+        db.collection(COLLECTION_NAME).doc(editingId).update(data);
+      } else {
+        db.collection(COLLECTION_NAME).add(data);
+      }
+      hidePostForm();
+    }
+
+    db.collection(COLLECTION_NAME).orderBy("timestamp", "desc").onSnapshot(snap => {
+      const container = document.getElementById("postsContainer");
+      container.innerHTML = "";
+      snap.forEach(doc => {
+        const p = doc.data();
+        const id = doc.id;
+        const date = p.timestamp ? new Date(p.timestamp.seconds * 1000).toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"}) : "";
+
+        let html = `
+          <div style="background:#111; border-radius:10px; padding:1.8rem; margin-bottom:2rem; box-shadow:0 6px 20px rgba(0,0,0,0.5);">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
+              <h3 style="margin:0; font-size:1.7rem;">${p.title}</h3>
+              <span style="opacity:0.6; font-size:0.95rem;">${date}</span>
+            </div>
+            <div style="font-size:1.1rem; line-height:1.65; margin-bottom:1.5rem; white-space:pre-wrap;">${p.content.replace(/\n/g,"<br>")}</div>
+        `;
+
+        if (currentUser && currentUser.email === "ayush@example.com") {
+          html += `
+            <div style="margin:1rem 0;">
+              <button onclick="showNewPostForm('${id}', '${p.title.replace(/'/g,"\\'")}', \`${p.content.replace(/`/g,"\\`").replace(/\n/g,"\\n")}\`)" style="padding:6px 14px; background:#333; color:#ddd; border:none; border-radius:6px; cursor:pointer; margin-right:10px;">Edit</button>
+              <button onclick="if(confirm('Delete this thought?')) db.collection('${COLLECTION_NAME}').doc('${id}').delete()" style="padding:6px 14px; background:#222; color:#ff7777; border:none; border-radius:6px; cursor:pointer;">Delete</button>
+            </div>
+          `;
+        }
+
+        html += `
+            <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid #222;">
+              <strong style="display:block; margin-bottom:1rem;">Comments</strong>
+              <div id="comments-${id}"></div>
+              <div style="margin-top:1rem;">
+                <input type="text" id="name-${id}" placeholder="Name (or leave blank)" style="width:35%; padding:8px; background:#000; border:1px solid #444; color:white; margin-right:8px;">
+                <input type="text" id="comment-${id}" placeholder="Write a comment..." style="width:45%; padding:8px; background:#000; border:1px solid #444; color:white; margin-right:8px;">
+                <button onclick="addComment('${id}')" style="padding:8px 16px; background:#333; color:#eee; border:none; border-radius:6px; cursor:pointer;">Post</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.innerHTML += html;
+
+        db.collection(`${COLLECTION_NAME}/${id}/comments`).orderBy("timestamp", "desc").onSnapshot(cs => {
+          const clist = document.getElementById(`comments-${id}`);
+          clist.innerHTML = "";
+          cs.forEach(cdoc => {
+            const c = cdoc.data();
+            const cdate = c.timestamp ? new Date(c.timestamp.seconds * 1000).toLocaleDateString("en-GB", {day:"numeric", month:"short"}) : "";
+            clist.innerHTML += `
+              <div style="background:#0a0a0a; padding:1rem; border-radius:8px; margin-bottom:1rem;">
+                <strong>${c.name || "Anonymous"}</strong>
+                <span style="opacity:0.6; font-size:0.85rem; margin-left:8px;">${cdate}</span>
+                <p style="margin:0.6rem 0 0;">${c.text}</p>
+              </div>
+            `;
+          });
+        });
+      });
+    });
+
+    function addComment(postId) {
+      const nameEl = document.getElementById(`name-${postId}`);
+      const textEl = document.getElementById(`comment-${postId}`);
+      const name = nameEl.value.trim() || "Anonymous";
+      const text = textEl.value.trim();
+      if (!text) return;
+      db.collection(`${COLLECTION_NAME}/${postId}/comments`).add({
+        name, text, timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      textEl.value = "";
+    }
+  </script>
+</body>
+</html>

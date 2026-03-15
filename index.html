@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ayush — Not Quite Ayush</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0a0a0a;
+      color: #e0e0e0;
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8vh 6vw;
+      text-align: left;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(5rem, 12vw, 11rem);
+      line-height: 0.9;
+      margin-bottom: 1.5rem;
+      color: #f8f8ff;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 300;
+      opacity: 0.85;
+      margin-bottom: 3rem;
+      max-width: 720px;
+    }
+    .section {
+      margin-bottom: 4.5rem;
+    }
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      margin-bottom: 1.4rem;
+      color: #e8e8ff;
+    }
+    p, li {
+      font-size: 1.22rem;
+      opacity: 0.92;
+      margin-bottom: 1.3rem;
+    }
+    .enter-btn {
+      display: inline-block;
+      margin-top: 3rem;
+      padding: 1.1rem 2.8rem;
+      background: rgba(180, 160, 100, 0.15);
+      color: #d0d0ff;
+      border: 1px solid #505080;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      text-decoration: none;
+      transition: all 0.35s ease;
+      backdrop-filter: blur(4px);
+    }
+    .enter-btn:hover {
+      background: rgba(180, 160, 100, 0.3);
+      color: #f0f0ff;
+      border-color: #7070b0;
+      transform: translateY(-3px);
+    }
+    footer {
+      padding: 3rem 6vw;
+      text-align: center;
+      font-size: 0.95rem;
+      opacity: 0.6;
+      border-top: 1px solid #1a1a2a;
+    }
+    @media (max-width: 768px) {
+      main { padding: 10vh 5vw; }
+      h1 { font-size: clamp(4rem, 14vw, 8rem); }
+      .enter-btn { font-size: 1.15rem; padding: 0.9rem 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+
+    <div>
+      <h1>Not Quite<br>Ayush</h1>
+      <p class="subtitle">A quiet space for questions that don’t end, and answers that quietly dissolve.</p>
+
+      <div class="section">
+        <h2>Who is this?</h2>
+        <p>I’m Ayush — reader, over-thinker, occasional writer, physics enthusiast who keeps bumping into philosophy, literature, and the uncomfortable edges of being alive.</p>
+        <p>Not quite a scholar. Not quite a poet. Not quite anything neatly boxed. Just someone trying to pay attention in a world that rewards distraction.</p>
+      </div>
+
+      <div class="section">
+        <h2>What is this place?</h2>
+        <p>A small personal garden of fragments:</p>
+        <ul>
+          <li>Thoughts on existence, time, silence, meaning (or its absence)</li>
+          <li>Lines from books that broke something open inside</li>
+          <li>Attempts to understand physics without losing the mystery</li>
+          <li>Random notes, half-formed poems, moments of clarity and doubt</li>
+        </ul>
+        <p>No schedule. No algorithm. Just what feels worth keeping.</p>
+      </div>
+
+      <div class="section">
+        <h2>Why does it exist?</h2>
+        <p>Mostly for myself — to remember what I was thinking when the world felt loud.</p>
+        <p>But also because maybe someone else is walking the same strange path: asking too many questions, trusting too few answers, and still choosing to keep reading, wondering, writing anyway.</p>
+        <p>If that sounds familiar, stay a while. You don’t have to agree. Just sit with the questions.</p>
+      </div>
+
+      <a href="home.html" class="enter-btn" style="
+        display: inline-block;
+        padding: 16px 36px;
+        font-size: 1.25rem;
+        background: linear-gradient(135deg, #b89778, #8b6f47);
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+      " >Enter the garden →</a>
+      <!-- ^ Change "home.html" to whatever your current carousel page is named -->
+
+      <br><br>
+      <a href="books.html" style="
+        display: inline-block;
+        padding: 16px 36px;
+        font-size: 1.25rem;
+        background: linear-gradient(135deg, #b89778, #8b6f47);
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+      " 
+      onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 24px rgba(0,0,0,0.4)';"
+      onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 16px rgba(0,0,0,0.3)';">
+        Enter the Library →
+      </a>
+
+    </div>
+
+  </main>
+
+  <footer>
+    © 2025–2026 Ayush. Thoughts are personal experiments. Feel free to think along.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,591 @@
+/* ================================
+GLOBAL RESET
+================================ */
+
+*,
+*::before,
+*::after{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#0a0a0a;
+color:#e0e0e0;
+font-family:'Inter',system-ui,-apple-system,sans-serif;
+line-height:1.65;
+overflow-x:hidden;
+-webkit-font-smoothing:antialiased;
+}
+
+/* ================================
+TEXT SELECTION
+================================ */
+
+::selection{
+background:#404080;
+color:#ffffff;
+}
+
+/* ================================
+LINKS
+================================ */
+
+a{
+color:#b0b0ff;
+text-decoration:none;
+transition:color .25s ease;
+}
+
+a:hover{
+color:#d0d0ff;
+}
+
+/* ================================
+TYPOGRAPHY
+================================ */
+
+p{
+max-width:65ch;
+font-size:1.1rem;
+opacity:.92;
+margin-bottom:1rem;
+}
+
+ul{
+list-style:none;
+}
+
+li{
+font-size:1.1rem;
+opacity:.9;
+margin-bottom:.8rem;
+}
+
+/* ================================
+LANDING SECTION
+================================ */
+
+.landing{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+padding:8vh 6vw;
+
+background:
+radial-gradient(circle at top,#141420,#0a0a0a 60%),
+linear-gradient(135deg,#0a0a0a,#12121a);
+}
+
+/* ================================
+INTRO
+================================ */
+
+.intro{
+max-width:720px;
+text-align:left;
+animation:fadeUp 1s ease forwards;
+}
+
+.landing h1{
+font-family:'Playfair Display',serif;
+font-size:clamp(4.2rem,10vw,9rem);
+line-height:.9;
+margin-bottom:1.3rem;
+color:#f8f8ff;
+letter-spacing:-0.03em;
+text-shadow:0 4px 30px rgba(0,0,0,.8);
+}
+
+.tagline{
+font-size:clamp(1.35rem,3.8vw,1.9rem);
+font-weight:300;
+opacity:.85;
+max-width:680px;
+color:#d0d0e0;
+}
+
+/* ================================
+CAROUSEL WRAPPER
+================================ */
+
+.carousel-wrapper{
+overflow:hidden;
+width:100%;
+max-width:1600px;
+margin:5rem auto 0;
+position:relative;
+perspective:1200px;
+}
+
+/* ================================
+CAROUSEL
+================================ */
+
+.carousel{
+display:flex;
+align-items:center;
+width:max-content;
+transition:transform .8s cubic-bezier(.22,.61,.36,1);
+}
+
+/* ================================
+SLIDES
+================================ */
+
+.slide{
+flex:0 0 380px;
+height:520px;
+margin:0 32px;
+border-radius:16px;
+overflow:hidden;
+position:relative;
+text-decoration:none;
+
+background-size:cover;
+background-position:center;
+
+box-shadow:0 20px 60px rgba(0,0,0,.55);
+
+transition:
+transform .7s cubic-bezier(.22,.61,.36,1),
+opacity .6s;
+
+opacity:.72;
+transform:scale(.88) rotateY(8deg);
+}
+
+/* ================================
+CENTER SLIDE
+================================ */
+
+.slide.center{
+flex:0 0 520px;
+height:620px;
+margin:0 48px;
+
+opacity:1;
+transform:scale(1.04) rotateY(0deg);
+
+box-shadow:0 30px 80px rgba(0,0,0,.65);
+z-index:2;
+}
+
+/* ================================
+HOVER
+================================ */
+
+.slide:hover:not(.center){
+transform:scale(.95) rotateY(0deg);
+opacity:1;
+}
+
+/* ================================
+SLIDE CONTENT
+================================ */
+
+.slide-content{
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(
+to top,
+rgba(0,0,0,.96) 10%,
+rgba(0,0,0,.65) 45%,
+rgba(0,0,0,.2) 70%,
+transparent 100%
+);
+
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+
+padding:3rem 2.6rem 2.3rem;
+color:#ffffff;
+}
+
+/* ================================
+SLIDE TEXT
+================================ */
+
+.slide h2{
+font-family:'Playfair Display',serif;
+font-size:3.6rem;
+letter-spacing:-0.01em;
+margin-bottom:.6rem;
+text-shadow:0 3px 16px rgba(0,0,0,.9);
+}
+
+.slide.center h2{
+font-size:4.3rem;
+}
+
+.slide p{
+font-size:1.25rem;
+opacity:.9;
+font-weight:300;
+}
+
+/* ================================
+CAROUSEL NAV
+================================ */
+
+.carousel-nav{
+position:absolute;
+top:50%;
+left:0;
+right:0;
+
+transform:translateY(-50%);
+
+display:flex;
+justify-content:space-between;
+
+pointer-events:none;
+z-index:10;
+
+padding:0 2vw;
+}
+
+/* ================================
+NAV BUTTON
+================================ */
+
+.nav-btn{
+pointer-events:auto;
+
+background:rgba(20,20,40,.65);
+color:#d0d0ff;
+
+border:none;
+width:60px;
+height:60px;
+
+border-radius:50%;
+
+font-size:2rem;
+cursor:pointer;
+
+backdrop-filter:blur(6px);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+transition:all .3s;
+
+box-shadow:0 4px 20px rgba(0,0,0,.5);
+}
+
+.nav-btn:hover{
+background:rgba(40,40,70,.9);
+transform:scale(1.15);
+}
+
+/* ================================
+BACKGROUND IMAGES
+================================ */
+
+.philosophy{
+background-image:url('https://i.redd.it/nza7yz8uwaef1.jpeg');
+}
+
+.literature{
+background-image:url('https://images.unsplash.com/photo-1455390582262-044cdead277a');
+}
+
+.physics{
+background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa');
+}
+
+.thoughts{
+background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba');
+}
+
+/* ================================
+SECTION PAGES
+================================ */
+
+.container{
+max-width:820px;
+margin:100px auto;
+padding:0 5vw;
+text-align:left;
+animation:fadeUp 1s ease forwards;
+}
+
+.container h1{
+font-family:'Playfair Display',serif;
+font-size:clamp(3.8rem,9vw,7rem);
+margin-bottom:1.5rem;
+color:#f8f8ff;
+}
+
+.lead{
+font-size:1.5rem;
+font-weight:300;
+opacity:.88;
+margin-bottom:3.5rem;
+max-width:680px;
+color:#d0d0e0;
+}
+
+/* ================================
+SECTIONS
+================================ */
+
+section{
+margin-bottom:4.5rem;
+padding-bottom:2rem;
+border-bottom:1px solid #1a1a2a;
+}
+
+section h2{
+font-family:'Playfair Display',serif;
+font-size:2.4rem;
+margin-bottom:1.4rem;
+color:#e8e8ff;
+}
+
+/* ================================
+GRID LIST
+================================ */
+
+.grid-list{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:1.2rem;
+}
+
+/* ================================
+BACK LINK
+================================ */
+
+.back{
+color:#a0a0c0;
+font-size:1.2rem;
+display:inline-block;
+margin-bottom:3rem;
+transition:color .3s;
+}
+
+.back:hover{
+color:#d0d0ff;
+}
+
+/* ================================
+FOOTER
+================================ */
+
+footer{
+background:#0a0a0a;
+color:#b0b0c8;
+padding:4rem 6vw 2rem;
+border-top:1px solid #1a1a2a;
+}
+
+/* ================================
+FOOTER LAYOUT
+================================ */
+
+.footer-container{
+max-width:1200px;
+margin:0 auto;
+}
+
+.footer-top{
+text-align:center;
+margin-bottom:3rem;
+}
+
+/* ================================
+BACK TO TOP
+================================ */
+
+.back-to-top{
+color:#a0a0ff;
+font-size:1.05rem;
+
+padding:.6rem 1.4rem;
+
+border:1px solid #303050;
+border-radius:6px;
+
+transition:all .3s;
+}
+
+.back-to-top:hover{
+background:#1a1a30;
+color:#d0d0ff;
+border-color:#505080;
+}
+
+/* ================================
+FOOTER COLUMNS
+================================ */
+
+.footer-columns{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:2.5rem 4rem;
+margin-bottom:4rem;
+}
+
+.footer-column h4{
+color:#e0e0ff;
+font-size:1.15rem;
+margin-bottom:1.2rem;
+font-weight:500;
+}
+
+.footer-column li{
+margin-bottom:.7rem;
+}
+
+.footer-column a{
+color:#b0b0c8;
+font-size:.95rem;
+transition:color .25s;
+}
+
+.footer-column a:hover{
+color:#d0d0ff;
+}
+
+/* ================================
+FOOTER BOTTOM
+================================ */
+
+.footer-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+
+padding-top:2.5rem;
+
+border-top:1px solid #1a1a2a;
+margin-top:2rem;
+}
+
+.footer-logo{
+font-family:'Playfair Display',serif;
+font-size:2.1rem;
+color:#f0f0ff;
+letter-spacing:-.02em;
+}
+
+.footer-subtitle{
+font-size:.95rem;
+opacity:.7;
+margin-left:.6rem;
+}
+
+/* ================================
+LANGUAGE SELECTOR
+================================ */
+
+.language-selector{
+display:flex;
+align-items:center;
+gap:1.2rem;
+font-size:.95rem;
+opacity:.8;
+}
+
+.language-selector span{
+padding:.4rem .9rem;
+border:1px solid #303050;
+border-radius:4px;
+background:#111122;
+}
+
+/* ================================
+COPYRIGHT
+================================ */
+
+.copyright{
+text-align:center;
+margin-top:2.5rem;
+font-size:.9rem;
+opacity:.65;
+color:#9090b0;
+}
+
+/* ================================
+ANIMATIONS
+================================ */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* ================================
+MOBILE
+================================ */
+
+@media (max-width:900px){
+
+.slide{
+flex:0 0 78vw;
+height:460px;
+margin:0 16px;
+}
+
+.slide.center{
+flex:0 0 86vw;
+height:520px;
+margin:0 24px;
+}
+
+.carousel-nav{
+padding:0 4vw;
+}
+
+.nav-btn{
+width:52px;
+height:52px;
+font-size:1.6rem;
+}
+
+}
+
+/* ================================
+SMALL MOBILE
+================================ */
+
+@media (max-width:600px){
+
+.slide{
+flex:0 0 82vw;
+height:420px;
+}
+
+.slide.center{
+flex:0 0 90vw;
+height:480px;
+}
+
+.slide h2{
+font-size:2.6rem;
+}
+
+.landing{
+padding:10vh 6vw;
+}
+
+}

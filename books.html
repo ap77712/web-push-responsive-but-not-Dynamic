@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Personal Library</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'EB Garamond', Georgia, serif;
+      background: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80') no-repeat center center / cover fixed;
+      color: #f5e9d4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Dark overlay for better readability */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.65) 100%);
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      background: rgba(28, 22, 15, 0.38);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(180, 140, 80, 0.22);
+      border-radius: 16px;
+      padding: 3.2rem 2.4rem;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    }
+
+    h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #d4b68a;
+      margin-bottom: 0.6rem;
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+    }
+
+    .subtitle {
+      font-size: 1.18rem;
+      color: #c9b89e;
+      margin-bottom: 2.8rem;
+      opacity: 0.92;
+      letter-spacing: 0.4px;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 500;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #a67c52, #c9a36a);
+      color: #0f0c07;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+      background: linear-gradient(135deg, #b89465, #d9bf8e);
+    }
+
+    button:active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 2.4rem 1.8rem;
+      }
+      h1 {
+        font-size: 2.3rem;
+      }
+      .subtitle {
+        font-size: 1.05rem;
+      }
+      button {
+        font-size: 1.08rem;
+        padding: 0.9rem 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body class="main-library">
+
+  <div class="container">
+    <h1>My Library</h1>
+    <p class="subtitle">A collection of thoughts, Stories, and Ideas</p>
+
+    <div class="menu">
+      <a href="English_class_12.html"><button>English Class 12</button></a>
+      <a href="foreign_literature.html"><button>Foreign Literature</button></a>
+      <a href="osho.html"><button>Osho</button></a>
+      <a href="for_philosophy.html"><button>Philosophy</button></a>
+      <a href="for-the-psychology.html"><button>Psychology</button></a>
+      <a href="for-religion.html"><button>Religion & Spirituality</button></a>
+    </div>
+  </div>
+
+</body>
+</html>

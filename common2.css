@@ -1,0 +1,125 @@
+/* common2.css - Unified Library Theme v2 */
+:root {
+  --bg-dark: #0f0c07;
+  --overlay: rgba(15, 12, 7, 0.55);
+  --text-main: #f5e9d4;
+  --text-muted: #c9b89e;
+  --accent-gold: #b89778;
+  --accent-gold-dark: #8b6f47;
+  --border-subtle: rgba(180, 140, 80, 0.3);
+  --shadow: 0 10px 40px rgba(0,0,0,0.7);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  min-height: 100vh;
+  font-family: 'EB Garamond', Georgia, serif;
+  background: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80') no-repeat center center / cover fixed;
+  color: var(--text-main);
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  backdrop-filter: blur(6px);
+  z-index: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  margin: 60px auto;
+  padding: 3rem 2.2rem;
+  background: rgba(28, 22, 15, 0.52);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform 0.4s ease;
+}
+
+.container:hover { transform: translateY(-6px); }
+
+h1 {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 3rem;
+  color: var(--accent-gold);
+  margin-bottom: 1.2rem;
+  letter-spacing: 1.5px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.subtitle {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  opacity: 0.9;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+button, a button {
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 500;
+  padding: 1.1rem 2.2rem;
+  background: linear-gradient(135deg, #b89778, #d4b88a);
+  color: #0f0c07;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.5);
+  letter-spacing: 0.6px;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+  background: linear-gradient(135deg, #d4b88a, #e8d0b0);
+}
+
+button:active { transform: translateY(1px); }
+
+/* Category-specific overrides (add to individual pages or new CSS files) */
+.philosophy body::before { background: rgba(15, 12, 7, 0.65); }  /* deeper for philosophy */
+.english body { background-image: url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?...'); }  /* lighter old paper texture */
+
+/* Mobile */
+@media (max-width: 580px) {
+  .container { margin: 40px 15px; padding: 2.2rem 1.6rem; }
+  h1 { font-size: 2.4rem; }
+  button { font-size: 1.1rem; padding: 1rem 1.8rem; }
+}
+
+/* for the variations */
+body.main-library     { --accent-gold: #d4a96e; }                  /* warm vintage */
+body.english          { --accent-gold: #c9a36a; }                  /* scholastic softer gold */
+body.foreign-lit      { --accent-gold: #b89778; }                  /* classic red-gold vibe */
+body.philosophy       { --accent-gold: #a68a64; background: url('https://images.unsplash.com/photo-1553356084-58ef4a67b2a7?...') center/cover; }  /* subtle darker / marble-like if you find one */
+body.psychology       { --accent-gold: #9a8b7a; }                  /* cooler taupe */
+body.spirituality     { --accent-gold: #b08a9c; }                  /* gentle purple-bronze */
+body.osho             { --accent-gold: #a57c8f; }                  /* mystical */
+
+body.english::before  { background: rgba(20,18,15,0.45); }        /* lighter overlay for school section */
+body.philosophy::before { background: rgba(12,10,8,0.68); }       /* deeper & more serious */
+
+/* adding for more vibrant things */
+body.philosophy {
+  --accent-gold: #a68a64;
+  background: url('https://images.unsplash.com/photo-1553356084-58ef4a67b2a7?auto=format&fit=crop&q=80') center/cover fixed;   /* dark moody – replace if needed */
+}
+
+body.english {
+  background: url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&q=80') center/cover fixed;   /* old books / paper feel */
+}
